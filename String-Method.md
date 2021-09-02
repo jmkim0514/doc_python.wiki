@@ -46,10 +46,36 @@ strip()  | 문자열 양쪽 공백 삭제
 rstrip() | 문자열의 오른쪽 공백 삭제
 lstrip() | 문자열의 왼쪽 공백 삭제
 
-join
-split
-center
-ljust
-rjust
-zfill
 
+### 기타
+ **Method** | **Description** |
+--------|--------|
+split (sep=None, maxsplit=-1)  | 문자열을 분할한다. 기본으로는 공백 문자로 분활한다.
+join (iterable) | 인수로 지정된 여러 문자열을 결합한다.
+encode(endoding="utf-8", errors="strict") | 문자열을 지정한 인코딩 형식으로 변환
+
+examples)
+```python
+>>> words = ['a', 'b', 'c']
+>>> "-".join(words)
+"a-b-c"
+```
+
+### 문자열 정렬하기
+ **Method** | **Description** |
+--------|--------|
+center (len, fillchar) | 너비(len)를 지정하고 문자를 가운데 정렬한다.
+ljust (len, fillchar)  | 너비(len)를 지정하고 문자를 왼쪽 정렬한다. 
+rjust (len, fillchar)  |  너비(len)를 지정하고 문자를 오른쪽 정렬한다.
+zfill (len, fillchar)  |  너비(len)를 지정하고 문자를 왼쪽 정렬한다.
+
+examples)
+```python
+>>> word = " hi "
+>>> word.center(12, "-")
+---- hi ----
+>>> word.ljust(12, "-")
+ hi --------
+>>> word.rjust(12, "-")
+-------- hi
+```
