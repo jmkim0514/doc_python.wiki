@@ -29,7 +29,7 @@ replace(old, new[, count]) | old 문자를 new 문자로, count 개수만큼
 - start만 설정 가능하다.
 
  **Method** | **Description**
---------|--------|--------|
+--------|--------|
 count (str[, start[, end]]) | 문자(str) 검색하여 개수 return
 find (str[, start[, end]])  | str의 최초 위치 return, 없을 경우 -1 return, 왼쪽부터 검색
 rfind (str[, start[, end]]) | str의 최초 위치 return, 없을 경우 -1 return, 오른쪽부터 검색
