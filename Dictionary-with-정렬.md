@@ -1,0 +1,38 @@
+dict.get("key_name")
+- key 가 있는지 확인한다.
+- 해당 key_name 있으면 value를 return 하고 없으면 None을 Return 한다.
+
+```python
+for k, v in dict_json["pin"].items():
+    if v.get("clock"): print (v["clock"])
+    else             : print ("False")
+```
+
+# 정렬
+#### Sorted() 함수 사용
+- items() 함수를 사용하여 key, value를 return하고
+- sorted(dict[, reverse=True]) 함수를 사용하여 정렬한다.
+- sorted() 함수의 reverse=True 를 사용하면 역 정렬된다.
+```python
+dict_data = {"D":1, "C": 2, "B": 3, "A": 4}
+result = sorted(dict_data.items())
+print (result)
+>>> [('A', 4), ('B', 3), ('C', 2), ('D', 1)]
+result = sorted(dict_data.items(), reverse=True)
+print (result)
+>>> [('A', 4), ('B', 3), ('C', 2), ('D', 1)]
+```
+#### Value 정렬
+- key=operator.itemgetter(0)는 key를 0번째 인덱스 기준으로 정렬
+- key=operator.itemgetter(1)는 value를 0번째 인덱스 기준으로 정렬
+- 오름 차순으로 정렬된다.
+```python
+import operator
+dict_data = {"D":1, "C": 2, "B": 3, "A": 4}
+result = sorted(dict.items(), key=operator.itemgetter(0))
+print (result)
+>>> [('A', 4), ('B', 3), ('C', 2), ('D', 1)]
+result = sorted(dict.items(), key=operator.itemgetter(1))
+print (result)
+>>> [('D', 1), ('C', 2), ('B', 3), ('A', 4)]
+```
