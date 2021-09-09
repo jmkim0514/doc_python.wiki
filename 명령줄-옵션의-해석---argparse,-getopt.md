@@ -20,7 +20,9 @@ args.decimal  # d/decimal argument value
 - prog : 프로그램의 이름 (기본값: sys.argv[0], 본 python file 이름
 - usage : 프로그램의 이용 방법을 문자열로 지정한다.
 - description : 인자 도움말 전에 표시할 텍스트 (기본값: None)
-
+- epilog : 인수의 help 뒤에 표시되는 문자열을 지정 (기본값: None)
+- prefix_chars : 선택 인자 앞에 붙는 문자 집합 (기본값: "-")
+- add_help : -h 옵션을 parser에 추가할지 여부 지정 (기본값: True)
 
 ### add_argument() method
     args.add_argument ( name ... [, action][, nargs][, const]... )
@@ -77,3 +79,28 @@ print(args.fast)
 >> 1    #<--- args.decimal
 >> True #<--- args.fast
 ```
+
+# GetOpt
+
+Example)
+
+```python
+try:
+    # 여기서 입력을 인자를 받는 파라미터는 단일문자일 경우 ':' 긴문자일경우 '='을끝에 붙여주면됨
+    opts, args = getopt.getopt(sys.argv[1:],"i:o:",["input=","output=","help"])
+except getopt.GetoptError as err:
+    print (err)
+    help()
+    sys.exit(1)
+
+for opt,arg in opts:
+    if ( opt == "-i" ) or ( opt == "--input"):
+        print ("input file = "+arg)
+    elif ( opt == "-o") or ( opt == "--output"):
+        print ("ouput file = "+arg)
+    elif ( opt == "-h") or ( opt == "--help"):
+        help()
+```
+
+
+
