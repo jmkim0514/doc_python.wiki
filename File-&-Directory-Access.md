@@ -120,4 +120,58 @@ tmpdir.cleanup()
 
 ```
 
+# 파일 이름 매치 - fnmatch()
 
+**Function**|**Description**|**Return**
+:--------|:--------|:--------
+fnmatch(filename, pattern)    |filename이 pattern과 일치하면 True, OS가 대소문자를 구분하지 않으면 그에 따른다 |bool
+fnmatchcase(filename, pattern)|대소문자를 구분하여 매치한다. |bool
+filter(names, pattern)| 파일 이름의 리스트로부터 패턴과 일치하는 요소만을 반환 |list
+translate(pattern)    |패턴을 정규 표현 형식으로 변환한다.                    |str
+
+**Pattern**|**Description**
+:--------|:--------
+*     |모든 것과 일치
+?     |모든 단일 문자와 일치
+[seq] |seq의 모든 문자와 일치
+[!seq]|seq에 없는 모든 문자와 일치
+
+
+```python
+import fnmatch, re
+pattern = 'hoge??.py'   # pattern
+fnmatch.fnmatch('Hoge01.py', pattern)
+#==> True   # 숫자는 ??에 일치
+fnmatch.fnmatchcase('Hoge02.py', pattern)
+#==> False  # 대소문자 일치해야 함 fnmatchcase
+fnmatch.filter(['hoge,py', 'hoge00.py', 'hoge01.py'], pattern)
+#==> ['hoge00.py', 'hoge01.py']
+fnmatch.translate(pattern)
+#==> '(?s:hoge..\\.py)\\Z'    # 정규표현 형식으로 변환
+re_pattern = re.compile(_)    # 패턴을 컴파일해서 재사용하는 예
+re_pattern.match('hogege.py')
+#==> <re.Match object; span=(0, 9), match='hogege.py'>
+```
+
+# Unix 스타일 경로명 패턴 확장 - glob
+glob 모듈은 유닉스 셸이 사용하는 규칙에 따라 지정된 패턴과 일치하는 모든 경로명을 찾습니다. 하지만 결과는 임의의 순서로 반환합니다.
+
+**Function**|**Description**|**Return**
+:--------|:--------|:--------
+glob (pathname)   |pathname에 주어진 패턴과 일치하는 파일이나 디렉터리 list 반환 |list
+iglob (pathname)  |glob() 과 같은 내용을 리스트가 아닌 발생자로 반환             |발생자
+escape (pathname) |모든 특수문자('?', '*', '[')를 이스케이프 처리                |str
+
+```python
+import glob
+glob.glob('./[0-9].*')
+#==> ['./1.gif', './2.txt']
+glob.glob('*.gif')
+#==> ['1.gif', 'card.gif']
+glob.glob('?.gif')
+#==> ['1.gif']
+glob.glob('**/*.txt', recursive=True)
+#==> ['2.txt', 'sub/3.txt']
+glob.glob('./**/', recursive=True)
+#==> ['./', './sub/']
+```
