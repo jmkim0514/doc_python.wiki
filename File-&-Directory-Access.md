@@ -175,3 +175,80 @@ glob.glob('**/*.txt', recursive=True)
 glob.glob('./**/', recursive=True)
 #==> ['./', './sub/']
 ```
+
+# 파일 복사하기
+shutil에는 파일/파일 속성등을 복사하는 method가 있다.
+**Function**|**Description**|**Return**
+:--------|:--------|:--------
+copymode (src, dst, *, follow_symlink=True) |권한을 scr에 dst로 복사     |None
+copystat (src, dst, *, follow_symlinks=True) |권한, 최종접근시가, 최종 변경시간 및 기타 파일 정보를 src에서 dst로 복사 |None
+copy (src, dst, *, follow_symlinks=True) |파일 src를 파일 또는 디렉터리를 가리키는 dst로 복사 |str
+copy2 (src, dst, *, follow_symlinks=True) |copy()와 같은 기능에 추가로 모든 메타 데이터를 복사 |str
+
+# Directory remove, move
+shutil에는 dir의 재귀적인 복사, 삭제, 이동이 가능
+**Function**|**Description**|**Return**
+:--------|:--------|:--------
+ignore_patterns(*patterns)                      |patterns에 glob 형식의 문자열을 여러개 지정할 수 있다 |호출가능 객체
+rmtree(path, ignore_errors=False, onerror=None) |None
+move (src, dst)                                 |str
+
+# Directory 통째로 복사
+특정 디렉터리 아래 구조를 그대로 다른 위치로 복사한다. 디렉터리 이름을 반환한다.
+
+```python
+copytree (
+    str,               # source dir
+    dst,               # target dir, 이미 존재할 때는 예외가 발생한다.
+    symlinks=False,    # 참이면 sym link는 복사 후에도 sym link가 되나 거짓이면 link 파일 차체 복사
+    ignore=None,       # 제외할 파일을 결정하는 호출 가능 객체를 지정
+    copy_function=copy2,   # 목사에 사용할 호출 기능 개체를 지정
+    ignore_dangling_symlinks=False) # 참이면 인수 symlink가 거짓일때, 링크 참조 위치가 존재하지 않더라도 오류로 취급하지 않는다.
+```
+
+# 압축 파일 생성과 압축 해제
+압축 파일을 생성한다. 생성한 압축 파일 이름을 return 한다.
+```python
+make_archive (
+    base_name,  # 지정한 문자열에 확장자가 추가된 압축 파일이 생성
+    format[,    # 압축 포맷을 지정
+    root_dir[,  # 압축 파일의 루트 dir를 지정, 기본값은 현재 dir
+    base_dir[,  # 압축을 시작할 dir를 지정, 기본값은 현재 dir
+    verbose[,   # 사용하지 않음
+    dry_run[,   # 압축 파일을 생성하지 않고 로그 출력만 실행
+    owner[,     # 생성된 압축 파일의 소유자를 지정
+    group,[,    # 생성된 압축 파일의 그룹을 지정
+    loffer]]]]]] # 로그 출력에 사용할 로거를 지정
+)
+```
+
+압축 파일을 해제한다.
+```python
+unpack_archive(
+    filename[,    # 해제할 대상 찹축 파일의 결로를 지정
+    extract_dir[, # 압축을 풀 위치가 될 dir 를 지정
+    format]]      # 해제에 이용할 압축 포맷을 지정
+)
+```
+
+Example)
+/tmp/
+  ⨽ exmple\
+      ⊢ fuga.txt
+      ⊢ hoge.txt
+      ⨽ piyo.txt
+```python
+shutil.make_archive (
+    base_name='example',
+    format="gztar',
+    root_dir='/tmp/,
+    base_dir='example')
+#==> /tmp/example.tar.gz
+
+shutil.unpack_archive (
+    filename='example.tar.gz',
+    extract_dir='/home/testuser')
+
+```
+
+
