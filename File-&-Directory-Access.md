@@ -83,10 +83,41 @@ TemporaryFile (mode='w+b',       # 기본설정 'w+b'
 
 ```python
 import tempfile
+# tmp 파일 생성해서 다시 읽어 print
 with tempfile.TemporaryFile() as tmp:
+    tmp.write(b'test test test\n')
+    tmp.seek(0)
+    print(tmp.read())
 
+tmp = tempfile.TemporaryFile()
+tmp.name # 임시파일 이름
+#==> 'C:\\Users\\Temp\\tmpx67zfms2'
+tmp.write('hi')
+#==> ERROR : a bytes-like object is required, not 'str'
+tmp.write(b'hi')
+#==> OK
+
+# 명시적으로 임시 파일 삭제
+tmp.close() 
 ```
 
 # 임시 폴더 생성 - TemporaryDirectory()
+임시 directory 생성
+```python
+TemporaryDirectory(
+    suffix ="",    # 지정된 문자열로 임시 폴더이름 생성(suffix)
+    prefix ='tmp', # 지정된 문자열로 임시 폴더이름 생성(prefix)
+    dir    = None) # 임시 파일을 생성할 부모 dir 지정
+```
+Example)
+```python
+with tempfile.TemporaryDirectory() as tmpdirname:
+...     print('created temporary directory', tmpdirname)
+
+tmpdir = tempfile.TemporaryDirectory(prefix='hi_')
+tmpdir.name
+tmpdir.cleanup()
+
+```
 
 
