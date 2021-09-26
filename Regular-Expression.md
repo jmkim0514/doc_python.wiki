@@ -1,5 +1,4 @@
-
-
+# Meta Characters
 
 |<center>기호</center> |<center>의미</center> |
 |:--------:|:--------|
@@ -28,4 +27,46 @@ out[] :
 '그의 물건에 손대지 마시오.'
 ```
 
+# Basic Function
+## re.search()
+지정된 문자열이 정규 표현에 일치하는지 확인한다. 일치하면 객체를 반환하고, 그렇지 않으면 None Return
+```python
+re.search (pattern, string, flags=0)
+#- pattern : 정규 표현 문자열을 지정한다. 
+#- string : 정규 표현에 일치하는지 확인할 문자열을 지정한다.
+#-  flags : 정규 표현을 컴파일할 때, 동작을 변경하는 플래그를 지정한다.
 ```
+
+## re.match()
+search와 다르게 문자열의 맨 앞글자부터 일치하는지 확인한다.
+```python
+re.match (pattern, string, flags=0)
+#- args 의미는 re.search() 와동일
+```
+
+## re.compile() - ⭐
+지정된 정규 표현을 컴파일 하여 정규 표현 객체를 반환한다.
+```python
+re.compile (pattern, flags=0)
+```
+
+정규 표현 Method (compile only)
+**Method Name**|**Description**|**Return Value**
+:--------|:--------|:--------
+search (string[, pos[, endpos]])   |지정한 문자열이 정규 표현에 일치하는지 반환             |매치객체 or None
+match (string[, pos[, endpos]])    |search()와 달리 맨 처음부터 확인                       |매치객체 or None
+fullmatch (string[, pos[, endpos]])|지정한 문자열 전체가 정규 표현에 일치하는지 반환        |매치객체 or None
+split (string[, maxsplit=0])       |지정한 문자열을 정규 표현 패턴에 일치하는 문자열로 분활 |문자열 list
+sub (repl, string, count=0)        |문자열 안의 정규 표현 패턴에 일치한 문자열을 repl로 치환|str
+findall (string[, pos[, endpos]])  |지정한 문자열 안의 정규 표현에 일치한 문자열을 list로 반환|문자열 list
+finditer (string[, pos[, endpos]]) |지정한 문자열 안의 정규 표현에 일치한 매치 객체를 반복자로 반환|매치객체 또는 None
+
+- pos, endpos : 처리할 위치를 나타낸다.
+- maxsplit :  분활할 최대 개수
+- count : 변환하는 상한을 지정한다.
+
+
+
+
+
+
