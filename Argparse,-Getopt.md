@@ -75,10 +75,33 @@ args = parser.parse_args()
 args.d        # d/decimal argument value
 args.decimal  # d/decimal argument value
 ```
+### Example) convert_num_bin2hex.py
+- python code
+```python
+parser = argparse.ArgumentParser(description="Number Conversion : Binary to Hexadecimal")
+parser.add_argument('-i', metavar="file_path", required=True, help="Input binary file path")
+parser.add_argument('-o', metavar="file_path", required=False, default='imsi.hex', help="Output hex file path (default=imsi.hex)")
+parser.add_argument('-ob', metavar="number", required=False, default='8', help="Number of hexs (default=8)")
+parser.add_argument('-u', action="store_true", help="Prints hex values in uppercase. (default=lowercase)")
+args = parser.parse_args()
+```
+- console
+```
+usage: convert_num_bin2hex.py [-h] -i file_path [-o file_path] [-ob number]
+                              [-u]
+
+Number Conversion : Binary to Hexadecimal
+
+optional arguments:
+  -h, --help    show this help message and exit
+  -i file_path  Input binary file path
+  -o file_path  Output hex file path (default=imsi.hex)
+  -ob number    Number of hexs (default=8)
+  -u            Prints hex values in uppercase. (default=lowercase)
+```
 
 
-
-### Examle) run_regmap_excel.py
+### Example) run_regmap_excel.py
 - python code
 ```python
 parser = argparse.ArgumentParser(description="Register Documentation (Excel) Generator")
