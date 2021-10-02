@@ -2,6 +2,66 @@
 - 인수를 정의하여 명령의 도움말(help) 표시를 자동으로 생성하는 기능이 있음
 - 최소한의 코드로도 사용자가 쉽게 명령 줄 도구 작성
 
+### ArgmentParser Object
+```
+class argparse.ArgumentParser(
+  prog=None, usage=None, description=None, epilog=None, parents=[], 
+  formatter_class=argparse.HelpFormatter, prefix_chars='-', fromfile_prefix_chars=None, 
+  argument_default=None, conflict_handler='error', add_help=True, allow_abbrev=True
+)
+```
+- prog : 프로그램의 이름 (기본값: sys.argv[0], 본 python file 이름
+- usage : 프로그램의 이용 방법을 문자열로 지정한다.
+- description : 인자 도움말 전에 표시할 텍스트 (기본값: None)
+- epilog : 인수의 help 뒤에 표시되는 문자열을 지정 (기본값: None)
+- prefix_chars : 선택 인자 앞에 붙는 문자 집합 (기본값: "-")
+- add_help : -h 옵션을 parser에 추가할지 여부 지정 (기본값: True)
+
+### add_argument() Method
+```
+ArgumentParser.add_argument(
+  name or flags...
+  [, action][, nargs][, const][, default][, type][, choices]
+  [, required][, help][, metavar][, dest]
+)
+```
+
+- name
+  - "-" 접두사가 있을 때 optional, 없을때 positional arguments라 한다. 여러 개 기술 가능
+  - optional arguments : "-" prefix
+    - example: -f 또는 --input, ---output)
+  - positional arguments : "-" prefix가 없이 기술했을 때
+- default
+  - 값이 주어지지 않을 때의 기본값을 지정한다.
+- action
+  - 인수에 값이 주어질 때의 액션을 지정한다.
+  - "store" : 인자 값을 저장 (default)
+  - "store_const" : const 키워드 인자에 의해 지정된 값을 저장
+  - "store_true"/"store_false" : 각각 true 와 false 를 저장.
+  - "append" : 리스트를 저장하고 각 인자 값을 리스트에 추가.
+  - "count" : 키워드 인자가 등장한 횟수를 계산.
+  - "help" : 현재 파서의 모든 옵션에 대한 완전한 도움말 메시지를 출력하고 종료한다.
+  - "version" : add_argument() 호출에서 version= 키워드 인자를 기대하고, 호출되면 버전 정보를 출력하고 종료한다.
+  - "extend" : 리스트로 저장하고 각 인자 값으로 리스트를 확장한다.
+
+- help
+  - 인자가 하는 일에 대한 간단한 설명
+- required
+  - 옵션이 반드시 필요한지? (True:mandatory, False: optional)
+- type
+  - 명령행 인자를 선언한 type으로 변환해준다. (ex: str, int)
+- choices
+  - 인자로 허용되는 값의 컨테이너
+  - eg. choices=range(1, 4), choices=['add','sub','mul','div']
+- dest
+  - parse_args()가 반환하는 attribute 이름. 
+  - dest를 사용하지 않으면 name에서 "-"를 제거한 name을 변수로 사용한다.
+  - metavar 설정이 없으면, 도움말에서 optional argument 의 이름으로 사용(대문자로 출력)
+- metavar
+  - 도움말에서 option미 argument의 이름으로 명시한다.
+
+
+
 ```python
 import argparse
 
@@ -16,25 +76,6 @@ args.d        # d/decimal argument value
 args.decimal  # d/decimal argument value
 ```
 
-### ArgmentParser  
-- prog : 프로그램의 이름 (기본값: sys.argv[0], 본 python file 이름
-- usage : 프로그램의 이용 방법을 문자열로 지정한다.
-- description : 인자 도움말 전에 표시할 텍스트 (기본값: None)
-- epilog : 인수의 help 뒤에 표시되는 문자열을 지정 (기본값: None)
-- prefix_chars : 선택 인자 앞에 붙는 문자 집합 (기본값: "-")
-- add_help : -h 옵션을 parser에 추가할지 여부 지정 (기본값: True)
-
-### add_argument() method
-    args.add_argument ( name ... [, action][, nargs][, const]... )
-
-- name : 옵션 이름, 여러개 기술 가능하고, '-' prefix가 한개 이상 붙어야 한다. 같은 이름은 중복 불가하다.
-    - example: -f 또는 --input, ---output)
-- action : 인수에 값이 주어질 때의 액션을 지정한다. (default: 'store')
-- default : 값이 주어지지 않을 때의 기본값을 지정한다.
-- help : 인자가 하는 일에 대한 간단한 설명
-- required : 옵션이 반드시 필요한지? (True:mandatory, False: optional)
-- dest : parse_args()가 반환하는 attribute 이름. 
-- type : 명령행 인자를 선언한 type으로 변환해준다. (ex: str, int)
 
 
 ### Examle) run_regmap_excel.py
@@ -102,5 +143,42 @@ for opt,arg in opts:
         help()
 ```
 
+Example)
+```python
+def main():
+  parser = argparse.ArgumentParser(description='This code is written for practice about argparse')
+  parser.add_argument('X', type=float, metavar='First_number', help='What is the first number?')
+  parser.add_argument('Y', type=float, metavar='Second_number', help='What is the second number?')
+  parser.add_argument('--op', type=str, default='add', choices=['add','sub','mul','div'], help='What operation?')
+  args = parser.parse_args()
+	
+  X = args.X
+  Y = args.Y
+  op = args.op
+  print(calc(X,Y,op))
 
+def calc(x, y, op):
+  if   op == 'add': return x + y
+  elif op == 'sub': return x - y
+  elif op == 'mul': return x * y
+  elif op == 'div': return x / y
 
+if __name__=="__main__":
+	main()
+```
+
+```
+[commandline]$ python ex_calc.py -h
+usage: ex_calc.py [-h] [--op {add,sub,mul,div}] First_number Second_number
+
+This code is written for practice about argparse
+
+positional arguments:
+  First_number          What is the first number?
+  Second_number         What is the second number?
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --op {add,sub,mul,div}
+                        What operation?
+```
