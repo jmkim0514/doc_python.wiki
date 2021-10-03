@@ -232,11 +232,12 @@ unpack_archive(
 ```
 
 Example)
-/tmp/
-  ⨽ exmple\
-      ⊢ fuga.txt
-      ⊢ hoge.txt
-      ⨽ piyo.txt
+/tmp/  
+  ⨽ exmple\  
+      ⊢ fuga.txt  
+      ⊢ hoge.txt  
+      ⨽ piyo.txt  
+
 ```python
 shutil.make_archive (
     base_name='example',
