@@ -231,12 +231,14 @@ unpack_archive(
 )
 ```
 
+```
 Example)
 /tmp/  
   ⨽ exmple\  
       ⊢ fuga.txt  
       ⊢ hoge.txt  
       ⨽ piyo.txt  
+```
 
 ```python
 shutil.make_archive (
