@@ -26,6 +26,8 @@ p.exists()     |폴더 / 파일 존재하면 True       |bool
 p.is_dir()     |Path가 dir이면 True 반환  |bool
 p.is_file()    |Path가 file이면 True 반환 |bool
 p.iterdir()    |Path 아래 존재하는 file/dir 를 객체로 반환 |발생자
+p.touch()      |사용시에 동일한 경로의 파일이 있는 경우 오류를 발생하지만, exist_ok=True로 실행했을 경우 오류는 무시된다. |
+p.unlink()     |사용시 symbolic 링크인 경우 링크가 끊어진다. 제거하고자 하는 파일이 이미 없는 경우 오류를 발생하지만 missing_ok=True인 경우 (python 버전 3.8 이상)  오류는 무시된다. | 
 p.rename(target)|Path의 이름을 변경. 인수 target에는 문자열이나 경로객체를 지정 |None
 p.resolve()     |Path를 절대 경로로 하고, symbolic link를 해제한다. |path obj
 p.rmdir()       |Path가 가리키는 dir를 삭제한다 |None
