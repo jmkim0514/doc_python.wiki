@@ -1,17 +1,32 @@
 # File Read
 
 ```python
+# Case.1
 fp = open(file_path, 'r')
 
 for line in fp.readlines():
     line = line.strip()
+
+# Case.2
+with open(file_path, "r") as f:
+    for line in f:
+        print (line)
 ```
 
 # File Write
 ```python
+# CASE.1
 fp = open(file_path, 'w')
 fp.write(string)
 fp.close()
+
+# Case.2
+with open(file_path, 'w') as f:
+    f.write("1st write\n")
+
+# Case.3 - append
+with open(file_path, 'a') as f:
+    f.write("2nd write\n")
 ```
 
 # File Path  Operation
