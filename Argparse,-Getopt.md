@@ -84,6 +84,9 @@ parser.add_argument('-o', metavar="file_path", required=False, default='imsi.hex
 parser.add_argument('-ob', metavar="number", required=False, default='8', help="Number of hexs (default=8)")
 parser.add_argument('-u', action="store_true", help="Prints hex values in uppercase. (default=lowercase)")
 args = parser.parse_args()
+
+print (args.i) # -i 의 입력 변수가 출력된다.
+print (args.u) # True or False
 ```
 - console
 ```
