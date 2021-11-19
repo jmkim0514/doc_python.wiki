@@ -13,10 +13,34 @@ for k, v in dict_json["pin"].items():
 - key in dict
 ```python
 dict_port = {'o_a':  , 'o_b':  , 'o_c':}
->>> 'o_a' in dict_port
-True
->>> 'hi' in dict_port
-False
+
+'o_a' in dict_port
+>>> True
+
+'hi' in dict_port
+>>> False
+```
+
+#### Merge
+- 여러개의 dict를 합쳐야 할때 다음 2가지 방법 사용
+- 방법1 : {**dict_1, **dict_2}
+- 방법2 : dict_1 | dict_2  # python3.9 이상
+
+```python
+dict_1 = {"a": 1, "b": 2}
+dict_2 = {"c": 3, "d": 4}
+
+{**dict_1, **dict_2}
+>>> {'a': 1, 'b': 2, 'c': 3, 'd': 4}
+```
+
+#### Update
+```python
+dict_1 = {"a": 1, "b": 2}
+dict_2 = {"c": 3, "d": 4}
+
+dict_1.update(dict_2)
+>>> {'a': 1, 'b': 2, 'c': 3, 'd': 4}
 ```
 
 
