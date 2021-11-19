@@ -1,4 +1,5 @@
-dict.get("key_name")
+# 특정 Key 확인
+#### dict.get("key_name")
 - key 가 있는지 확인한다.
 - 해당 key_name 있으면 value를 return 하고 없으면 None을 Return 한다.
 
@@ -7,6 +8,17 @@ for k, v in dict_json["pin"].items():
     if v.get("clock"): print (v["clock"])
     else             : print ("False")
 ```
+
+#### in 연산자 사용
+- key in dict
+```python
+dict_port = {'o_a':  , 'o_b':  , 'o_c':}
+>>> 'o_a' in dict_port
+True
+>>> 'hi' in dict_port
+False
+```
+
 
 # 정렬
 #### Sorted() 함수 사용
