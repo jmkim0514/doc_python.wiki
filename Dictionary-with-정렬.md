@@ -1,6 +1,6 @@
 ## for문에서 k, v 모두 출력
 ```python
-for k, v in dict_info:
+for k, v in dict_info.items()::
     print (k) #key
     print (v) # value
 ```
