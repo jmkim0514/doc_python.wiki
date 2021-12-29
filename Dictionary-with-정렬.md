@@ -1,4 +1,22 @@
-# 특정 Key 확인
+## for문에서 k, v 모두 출력
+```python
+for k, v in dict_info:
+    print (k) #key
+    print (v) # value
+```
+
+## dict 함수
+```python
+dict_info = {'A':1, 'B':2}
+dict_info.keys()
+>>> ['A', 'B']
+dict_info.values()
+>>> [1, 2]
+dict_info.items()
+>>> [('A', 0), ('B', 1)]
+```
+
+## 특정 Key 확인
 #### dict.get("key_name")
 - key 가 있는지 확인한다.
 - 해당 key_name 있으면 value를 return 하고 없으면 None을 Return 한다.
