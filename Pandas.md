@@ -23,28 +23,41 @@ df = pd.DataFrame(['Jay',16,'BBA],['Jack',19,'BTech'],['Mark',18,'BSc']],
 # to_dict()
 #--------------------------------
 df.to_dict()
->>> {{'Name'  : {0:'Jay', 1:'Jack' , 2:'Martk'),
->>>  {'Age'   : {0:16   , 1:19     , 2:18     ),
->>>  {'Course': {0:'BBA', 1:'BTech', 2:'BSc'  )}
+>>> {{'Name'  : {0:'Jay', 1:'Jack' , 2:'Mark'),
+>>>  {'Age'   : {0:16   , 1:19     , 2:18    ),
+>>>  {'Course': {0:'BBA', 1:'BTech', 2:'BSc' )}
 
 #--------------------------------
 # to_dict('list')
 #--------------------------------
 df.to_dict('list')
->>> {'Name'  : ['Jay', 'Jack' , 'Martk'],
->>>  'Age'   : [16   , 19     , 18     ],
->>>  'Course': ['BBA', 'BTech', 'BSc'  ]}
+>>> {'Name'  : ['Jay', 'Jack' , 'Mark'],
+>>>  'Age'   : [16   , 19     , 18    ],
+>>>  'Course': ['BBA', 'BTech', 'BSc' ]}
 
 #--------------------------------
 # records
 #--------------------------------
 df.to_dict('records')
+>>> [{'Name':'Jay' , 'Age':16, 'Course':'BBA'  },
+>>>  {'Name':'Jack', 'Age':19, 'Course':'BTech'},
+>>>  {'Name':'Mark', 'Age':18, 'Course':'BSc'  }]
 
+#--------------------------------
+# index
+#--------------------------------
+df.to_dict('index')
+>>> {0: {'Name':'Jay' , 'Age':16, 'Course':'BBA'  },
+>>>  1: {'Name':'Jack', 'Age':19, 'Course':'BTech'},
+>>>  2: {'Name':'Mark', 'Age':18, 'Course':'BSc'  }}
 
-
-
+#--------------------------------
+# T - (1)
+#--------------------------------
+df.set_index('Name').T.to_dict('list')
+>>> {'Jay': [16, 'BBA'], 'Jack': [19, 'BTech'], 'Mark': [18, 'BSc']}
 ```
-
+(1) 한 열의 요소를 키로 사용하고 다른 열의 요소를 값으로 사용하려면 필요한 열을 DataFrame의 인덱스로 만들고.T()함수를 사용하여 전치하면 가능합니다.
 
 
 
