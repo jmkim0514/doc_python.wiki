@@ -23,3 +23,31 @@ df.loc['MI']
 - dropna(axis=1, how='all') : col 이 모두 NaN 이면 해당 col 삭제
 - fillna('') : NaN 을 공백으로 대체
 - df.set_index('port_type') : port_type 을 index로 함
+
+# Example
+Excel Table
+|interface|port|dir|msb|lsb
+|:--|:--|:--|:--|:--
+|si_apb3|i_psel|input|0|0|
+| |i_penable|input|0|0|
+| |i_pwrite|input|0|0|
+
+```python
+df_sheet = pd.read_excel(excel_file_i, sheet_name='si_interface')
+print (df_sheet)
+>>   interface     port    dir  msb  lsb
+>>0  si_apb3     i_psel  input    0    0
+>>1      NaN  i_penable  input    0    0
+>>2      NaN   i_pwrite  input    0    0
+
+print (df_sheet.index)
+>> RangeIndex(start=0, stop=3, step=1)
+
+print (df_sheet.columns)
+>> Index(['protocol', 'port', 'dir', 'msb', 'lsb'], dtype='object')
+
+print (df_sheet.values)
+>>[['si_apb3', 'i_psel', 'input', 0, 0],
+>> [nan, 'i_penable', 'input', 0, 0],
+>> [nan, 'i_pwrite', 'input', 0, 0]]
+```
