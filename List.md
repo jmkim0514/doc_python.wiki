@@ -1,3 +1,13 @@
+# Baisc
+List 확장 : extend
+https://wikidocs.net/14 참조
+```python
+a = [1, 2, 3]
+a.extend([4, 5])
+print(a)
+>>> [1, 2, 3, 4, 5]
+```
+
 # 중복제거 방법
 #### Set을 이용한 방법
 - Set 자료구조의 특징은 중복이 없다.
