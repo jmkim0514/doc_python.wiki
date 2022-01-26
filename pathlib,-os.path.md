@@ -1,3 +1,18 @@
+# Example
+
+없는 연속 폴더 자동 생성하기
+```python
+import os
+path = 'input/test/test/filename.v'
+file_name = os.path.basename(path)
+>> filename.v
+file_path = os.path.dirname(path)
+>> input/test/test
+if not os.path.isdir(file_path):
+    os.makedirs(file_path)
+```
+
+
 # pathlib
 
 경로 관리를 객체로 처리한다. os.path 와 유사한 기능을 한다.
