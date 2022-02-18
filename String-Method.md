@@ -38,6 +38,11 @@ rindex (str[, start[, end]]) | str의 최초 위치 return 없을 경우 Error, 
 startswith (str[, start[, end]]) | 시작 문자열이 str 인지, 맞으면 True
 endswith (str[, start[, end]]) | 끝나는 문자열이 str 인지?, 맞으면 True
 
+- multiple startswith : 검색 문자열을 multiple로 사용하고 싶을 때
+```python
+string.startswith(('alp_clk_mux', 'alp_clk_mx', 'alp_clk_div'))
+```
+
 
 ### 문자열의 공백/탭 삭제
  **Method** | **Description** |
