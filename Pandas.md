@@ -8,25 +8,6 @@ Null 값이 아닌 행 개수 |df.count() |s.count()
 그룹 별 행 개수 |df.groupby(...).size() |s.groupby(...).size()
 그룹 별 Null 값이 아닌 행개수 |df.groupby(...).count() |s.groupby(...).count()
 
-# Example
-```python
-import pandas as pd
-col_data = ['Offset', 'name', 'direction', 'bitWidth']
-df = pd.read_excel(excel_file, sheet_name="regmap", usecols=list(range(len(col_data)))).dropna(axis=0, how='all', subset=['Offset', 'dir']).fillna('')
-sheet_regmap = pd.DataFrame(df.values, columns=col_data).to_dict('records')
-```
-- excel_file : 엑셀 파일
-- sheet_name : 시트 이름
-- usecols : 불러올 칼럼의 인덱스 번호나 이름을 지정
-- dropna : drop 시킬 row 열 지정
-- dropna - axis=0 : row 삭제
-- dropna - how='all', subset=[offset, dir] : offset/dir 칼럼 모두(all) 공백인 경우 해당 row 삭제
-- fillna('') : 공백인 cell 은 '' 처리 한다.
-
-
-
-
-
 # to_dict : DataFrame 을 dict로 변환
 
 = |Name|Age|Course
