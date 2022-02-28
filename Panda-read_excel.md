@@ -24,6 +24,40 @@ df.loc['MI']
 - fillna('') : NaN 을 공백으로 대체
 - df.set_index('port_type') : port_type 을 index로 함
 
+
+```python
+import pandas as pd
+col_data = ['addr_start', 'addr_end', 'check']
+df_excel = pd.read_excel(excel_file, sheet_name="regmap").dropna(axis=0, how='all', subset=['addr_start', 'addr_end']).fillna('')
+df_table = pd.DataFrame(df_excel.values[1:], columns=col_data).to_dict('records')
+
+df_table.index
+>> Int64Index([2,3,4,5,6], dtype='int64')
+df_table.columns
+>>> Index['addr_start', 'addr_end', 'check'], dtype='object')
+df_table.values
+>>> [['00000000', '0000FFFF', 1.0]
+>>>  ['10000000', '1000FFFF', 2.0]
+>>>  ['40000000', '4000FFFF', '']]
+
+
+```
+- excel_file : 엑셀 파일  
+- sheet_name : 시트 이름
+- usecols : 불러올 칼럼의 인덱스 번호나 이름을 지정
+- dropna : drop 시킬 row 열 지정
+   - axis=0 : row 삭제
+   - how='all' : 아래 subset 항목이 모두 공백인 경우 drop
+   - how='any' : 아래 subset 항목이 하나라도 공백인 경우 drop
+   - subset=[offset, dir] : 엑셀 문서의 인덱스 이름을 의미
+   - how=all, subset=[offset, dir] : offset/dir 인덱스 모두 공백인 경우 drop 한다.
+- fillna('') : 공백인 cell 은 '' 처리 한다.
+- columns=col_data : col_data 인덱스만 출력
+- df_excel.value[1:] : 첫번째 열 제외
+
+
+
+
 # Example
 Excel Table
 |interface|port|dir|msb|lsb
