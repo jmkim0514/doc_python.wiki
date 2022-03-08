@@ -55,11 +55,22 @@ lstrip() | 문자열의 왼쪽 공백 삭제
 ### 기타
  **Method** | **Description** |
 --------|--------|
-split (sep=None, maxsplit=-1)  | 문자열을 분할한다. 기본으로는 공백 문자로 분활한다.
+split (sep=None, maxsplit=-1)  | 문자열을 분할한다. 기본으로는 공백 문자로 분활한다. <br>sep 설정이 없는 경우 white-space 기준으로 문자열을 나눈다.<br>white-space는 공백,\t,\n 을 의미한다.
 join (iterable) | 인수로 지정된 여러 문자열을 결합한다.
 encode(endoding="utf-8", errors="strict") | 문자열을 지정한 인코딩 형식으로 변환
 
-examples)
+Example - split)
+```python
+s = "a b c  d"
+s.split()
+>>> ['a', 'b', 'c', 'd']
+s.split(" ")
+>>> ['a', 'b', 'c', '', 'd']
+s.split(maxsplit=1)
+>>> ['a', 'b c  d']
+```
+
+Example - join)
 ```python
 >>> words = ['a', 'b', 'c']
 >>> "-".join(words)
