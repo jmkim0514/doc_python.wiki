@@ -1,4 +1,4 @@
-
+# Read Excel
 ```python
 df_sheet = pd.read_excel(excel_file_i, sheet_name=sheet_name)
 df_table = pd.DataFrame(df_sheet.values[s:e]).dropna(axis=1, how='all').dropna(axis=0, how='all')
@@ -84,4 +84,15 @@ print (df_sheet.values)
 >>[['si_apb3', 'i_psel', 'input', 0, 0],
 >> [nan, 'i_penable', 'input', 0, 0],
 >> [nan, 'i_pwrite', 'input', 0, 0]]
+```
+
+# 기타 Function
+
+셀 내에서 줄바꿈 할때 : text_wrap True 한다.
+
+```python
+#modifyng output by style - wrap
+workbook  = writer.book
+worksheet = writer.sheets['Sheet1']
+wrap_format = workbook.add_format({'text_wrap': True})
 ```
