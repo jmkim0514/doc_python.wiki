@@ -1,4 +1,15 @@
+# Tip
 
+if string.startswith(("@", "+"))
+
+공백 제거
+string.replace(' ', '')
+공백 확인
+string.isspace()
+
+
+
+# String
 ### 문자열 Check
  **Method** | **Description** |
 --------|--------|
