@@ -1,11 +1,32 @@
 # Tip
 
+multi-startswith 설정
+
+``` python
 if string.startswith(("@", "+"))
+```
 
 공백 제거
+```python
 string.replace(' ', '')
+```
+
 공백 확인
+```python
 string.isspace()
+```
+
+split
+```python
+string.split()            # 공백, \t, \n, \r 모두 제거
+
+s = "a b c d"
+s.split(maxsplit=2)  # max 3로 분리 - 콤마가 2개
+>>> [a, b, c d]
+s.split(maxsplit=4)  # max 5로 분리 - 콤마가 최대 4개
+>>> [a, b, c, d]
+
+```
 
 
 
