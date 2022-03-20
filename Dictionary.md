@@ -20,11 +20,22 @@ dict_info.items()
 #### dict.get("key_name")
 - key 가 있는지 확인한다.
 - 해당 key_name 있으면 value를 return 하고 없으면 None을 Return 한다.
+- None은 거짓이다.
 
 ```python
 for k, v in dict_json["pin"].items():
     if v.get("clock"): print (v["clock"])
     else             : print ("False")
+```
+
+#### dict.get("key_name", output_string)
+- key_name을 확인하여 없으면 output_string을 출력한다.
+- 있으면 data를 출력하고, 없으면 None을 출력하기 때문에, 만약 data가 None이면 data인지 없는 건지 구분이 안될 수 있다 주의하여 사용하도록
+- None은 거짓이다.
+
+```python
+if json.get('top', 'nokey')=='nokey'):
+    json['top'] = {'modname':'', 'ports':[]}
 ```
 
 #### in 연산자 사용
