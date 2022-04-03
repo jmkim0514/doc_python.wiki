@@ -12,8 +12,24 @@ string.replace(' ', '')
 ```
 
 공백 확인
+- isspace 는 space, \n, \r, \t 를 True로 인식한다.
+- not 은 공백, None을 True로 인식한다.
+- isspace는 None 처리시 Error가 발생한다.
+
 ```python
 string.isspace()
+
+tests = ['foo', ' ', '\r\n\t', '']
+[s.isspace() for s in tests]
+>>> [False, True, True, False]
+
+tests = ['foo', ' ', '\r\n\t', '', None]
+[not s for s in tests]
+>>> [False, False, False, True, True]
+
+tests = ['foo', ' ', '\r\n\t', '', None]
+[not s or s.isspace() for s in tests]
+>>> [False, True, True, True, True]
 ```
 
 split
