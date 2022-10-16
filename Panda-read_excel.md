@@ -1,10 +1,14 @@
 # Read Excel
 ```python
 df_sheet = pd.read_excel(excel_file_i, sheet_name=sheet_name)
+df_sheet = pd.read_excel(excel_file_i, sheet_name=sheet_name, usecols=list(range(8)))
+df_sheet = pd.read_excel(excel_file_i, sheet_name=sheet_name, usecols=list(range(8))).fillna('')
 df_table = pd.DataFrame(df_sheet.values[s:e]).dropna(axis=1, how='all').dropna(axis=0, how='all')
 list_col = df_table.values[:][0]
 ```
 - sheet_name이 None 이면 모든 sheet를 읽어 온다.
+- usecols=list(range(8)) : 8개의 column 을 읽어온다.
+- fillna('') : 없는 cell 은 ''으로 채운다.
 - dropna(axis=0, how='all') : row이 모두 NaN 이면 해당 col 삭제
 - dropna(axis=1, how='all') : col 이 모두 NaN 이면 해당 col 삭제
 - df_table 은 2D list 형태 이다. [[row_0, row_1, ...], [row_0, row_1, ...], ...]
