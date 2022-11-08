@@ -6,6 +6,9 @@ multi-startswith 설정
 if string.startswith(("@", "+"))
 ```
 
+True or False
+- 0은 False 이외의 숫자는 True 인식
+
 공백 제거
 ```python
 string.replace(' ', '')
