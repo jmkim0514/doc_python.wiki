@@ -37,7 +37,7 @@ ArgumentParser.add_argument(
   - 인수에 값이 주어질 때의 액션을 지정한다.
   - "store" : 인자 값을 저장 (default)
   - "store_const" : const 키워드 인자에 의해 지정된 값을 저장
-  - "store_true"/"store_false" : 각각 true 와 false 를 저장.
+  - "store_true"/"store_false" : 각각 true 와 false를 저장. arg 있으면 True, 없으면 False를 return
   - "append" : 리스트를 저장하고 각 인자 값을 리스트에 추가.
   - "count" : 키워드 인자가 등장한 횟수를 계산.
   - "help" : 현재 파서의 모든 옵션에 대한 완전한 도움말 메시지를 출력하고 종료한다.
