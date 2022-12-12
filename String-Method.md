@@ -6,6 +6,14 @@ multi-startswith 설정
 if string.startswith(("@", "+"))
 ```
 
+여러개 문자가 있는지 확인할 때
+
+```python
+if any(word in data for word in [':', '+', '@']):
+    print('hit')
+```
+
+
 True or False
 - 0은 False 이외의 숫자는 True 인식
 
