@@ -14,6 +14,8 @@ dict_info.values()
 >>> [1, 2]
 dict_info.items()
 >>> [('A', 0), ('B', 1)]
+list(dict_info.items())[0]
+>>> ('A', 0)
 ```
 
 ## 특정 Key 확인
