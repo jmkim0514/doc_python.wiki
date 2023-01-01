@@ -1,8 +1,14 @@
 ## for문에서 k, v 모두 출력
 ```python
+for k in dict_info:
+    print(k) # key
+
+for v in dict_info.values():
+    print(v) # value
+
 for k, v in dict_info.items()::
-    print (k) #key
-    print (v) # value
+    print(k) # key
+    print(v) # value
 ```
 
 ## dict 함수
