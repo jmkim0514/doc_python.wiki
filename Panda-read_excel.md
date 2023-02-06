@@ -100,3 +100,17 @@ workbook  = writer.book
 worksheet = writer.sheets['Sheet1']
 wrap_format = workbook.add_format({'text_wrap': True})
 ```
+
+Pandas에서 셀을 읽을 때 Excel 시트에 셀이 채워졌는지 확인할 수 있습니다.  
+Pandas 라이브러리의 read_excel 함수를 사용하여 Excel 파일을 Pandas DataFrame으로 읽은 다음  
+DataFrame 또는 Series의 notnull 메서드를 사용하여 셀이 채워졌는지 여부를 확인할 수 있습니다.
+
+```python
+import pandas as pd
+
+df = pd.read_excel("your_file.xlsx")
+
+for col in df:
+    print(f"{col}: {df[col].notnull().sum()} filled cells")
+```
+
