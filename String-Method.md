@@ -13,9 +13,21 @@ if any(word in data for word in [':', '+', '@']):
     print('hit')
 ```
 
-
 True or False
 - 0은 False 이외의 숫자는 True 인식
+```python
+a = 0
+if a: print('true')
+else: print('false')
+>> false
+
+a = 1
+if a: print('true')
+else: print('false')
+>> true
+```
+
+
 
 공백 제거
 ```python
