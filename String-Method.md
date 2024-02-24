@@ -1,7 +1,7 @@
 # Tip
 
-# 기타 함수
-multi-startswith 설정
+## 기타 함수
+### multi-startswith 설정
 
 ``` python
 if string.startswith(("@", "+"))
