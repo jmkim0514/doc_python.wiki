@@ -23,20 +23,20 @@ eval(width, {'__builtins__': None}, params)
 - globals와 locals 매개변수를 사용하여 실행 환경을 제한하고, 실행할 수 있는 코드를 엄격히 제한
 
 
-### multi-startswith 설정
+## multi-startswith 설정
 
 ``` python
 if string.startswith(("@", "+"))
 ```
 
-### 여러개 문자가 있는지 확인할 때
+## 여러개 문자가 있는지 확인할 때
 
 ```python
 if any(word in data for word in [':', '+', '@']):
     print('hit')
 ```
 
-### True or False
+## True or False
 - 0은 False 이외의 숫자는 True 인식
 ```python
 a = 0
@@ -50,7 +50,7 @@ else: print('false')
 >> true
 ```
 
-### 공백 제거
+## 공백 제거
 ```python
 string.replace(' ', '')
 ```
