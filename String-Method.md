@@ -1,20 +1,17 @@
-# Tip
-
-## 기타 함수
 ### multi-startswith 설정
 
 ``` python
 if string.startswith(("@", "+"))
 ```
 
-여러개 문자가 있는지 확인할 때
+### 여러개 문자가 있는지 확인할 때
 
 ```python
 if any(word in data for word in [':', '+', '@']):
     print('hit')
 ```
 
-True or False
+### True or False
 - 0은 False 이외의 숫자는 True 인식
 ```python
 a = 0
@@ -28,14 +25,12 @@ else: print('false')
 >> true
 ```
 
-
-
-공백 제거
+### 공백 제거
 ```python
 string.replace(' ', '')
 ```
 
-공백 확인
+### 공백 확인
 - isspace 는 space, \n, \r, \t 를 True로 인식한다.
 - not 은 공백, None을 True로 인식한다.
 - isspace는 None 처리시 Error가 발생한다.
@@ -55,7 +50,6 @@ tests = ['foo', ' ', '\r\n\t', '', None]
 [not s or s.isspace() for s in tests]
 >>> [False, True, True, True, True]
 ```
-
 split
 ```python
 string.split()            # 공백, \t, \n, \r 모두 제거
@@ -70,7 +64,7 @@ s.split(maxsplit=4)  # max 5로 분리 - 콤마가 최대 4개
 
 
 
-# String
+## String
 ### 문자열 Check
  **Method** | **Description** |
 --------|--------|
