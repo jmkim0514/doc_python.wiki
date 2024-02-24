@@ -88,7 +88,7 @@ s.split(maxsplit=4)  # max 5로 분리 - 콤마가 최대 4개
 ```
 
 
-## String Function
+# String Function
 
 ### 문자열 Check
  **Method** | **Description** |
