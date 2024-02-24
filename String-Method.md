@@ -1,5 +1,6 @@
 # Tip
 
+# 기타 함수
 multi-startswith 설정
 
 ``` python
