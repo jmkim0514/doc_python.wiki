@@ -1,3 +1,28 @@
+# String 관련 함수
+
+## eval
+```python
+eval(expression, globals=None, locals=None)
+```
+- expression: 실행하고자 하는 문자열 형태의 Python 표현식입니다.
+- globals: 전역 변수를 담고 있는 딕셔너리입니다. 이 매개변수를 제공하지 않으면, 현재 전역 변수가 사용됩니다.
+- locals: 지역 변수를 담고 있는 딕셔너리입니다. 이 매개변수를 제공하지 않으면, 현재 지역 변수가 사용됩니다.
+
+```python
+eval(expression, {'__builtins__': None}, {})
+```
+- 이 예에서는 내장 함수와 변수에 대한 접근을 차단하여 eval의 안전성을 높입니다.
+- 사용자 입력을 직접 eval에 전달하지 말것
+- ast.literal_eval은 eval보다 더 안전한 대안으로, Python의 리터럴을 안전하게 평가할 수 있음
+
+```python
+param = {'WIDTH': 128, "OFFSET": 32}
+width = "(32 * WIDTH) * 2 - OFFSET"
+eval(width, {'__builtins__': None}, params)
+```
+- globals와 locals 매개변수를 사용하여 실행 환경을 제한하고, 실행할 수 있는 코드를 엄격히 제한
+
+
 ### multi-startswith 설정
 
 ``` python
@@ -63,8 +88,8 @@ s.split(maxsplit=4)  # max 5로 분리 - 콤마가 최대 4개
 ```
 
 
+## String Function
 
-## String
 ### 문자열 Check
  **Method** | **Description** |
 --------|--------|
