@@ -1,5 +1,26 @@
 # String 관련 함수
 
+## Ture로 평가되는 값
+- bool(1)           # True
+- bool(-1)          # True
+- bool(0.1)         # True
+- bool("Hello")     # True (비어있지 않은 문자열)
+- bool([1, 2, 3])   # True (비어있지 않은 리스트)
+- bool({"a": 1})    # True (비어있지 않은 딕셔너리)
+- bool((1, 2))      # True (비어있지 않은 튜플)
+
+## False로 평가되는 값
+- bool(None)        # False
+- bool(False)       # False
+- bool(0)           # False
+- bool(0.0)         # False
+- bool('')          # False (빈 문자열)
+- bool([])          # False (빈 리스트)
+- bool({})          # False (빈 딕셔너리)
+- bool(())          # False (빈 튜플)
+- bool(set())       # False (빈 집합)
+- bool(range(0))    # False (빈 range)
+
 ## eval
 ```python
 eval(expression, globals=None, locals=None)
